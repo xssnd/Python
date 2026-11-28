@@ -1,0 +1,9 @@
+{
+  "servers": [
+    "time.cloudflare.com",
+    "time.google.com",
+    "pool.ntp.org"
+  ],
+  "threshold_seconds": 1.0,
+  "webhook_url": ""
+}
