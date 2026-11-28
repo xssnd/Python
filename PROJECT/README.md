@@ -94,3 +94,10 @@ A read-only mounted-share scanner that flags world-writable permissions, exact 7
 
 - [Documentation](smb_nfs_share_permission_auditor/README.md)
 - [Auditor script](smb_nfs_share_permission_auditor/auditor.py)
+## Automated NTP Time-Drift Corrector & Alerter
+
+A cross-platform utility that measures clock offset against multiple NTP endpoints, alerts when drift exceeds a configurable threshold, and optionally requests a system time-service resynchronization with explicit opt-in.
+
+- [Documentation and installation](ntp_time_drift_corrector/README.md)
+- [Example configuration](ntp_time_drift_corrector/config.example.json)
+- [Monitor](ntp_time_drift_corrector/monitor.py)
