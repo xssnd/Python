@@ -101,3 +101,11 @@ A cross-platform utility that measures clock offset against multiple NTP endpoin
 - [Documentation and installation](ntp_time_drift_corrector/README.md)
 - [Example configuration](ntp_time_drift_corrector/config.example.json)
 - [Monitor](ntp_time_drift_corrector/monitor.py)
+
+
+## Local User & Admin Privilege Escalation Auditor
+
+Read-only cross-platform utility that compares privileged local group membership against an approved baseline and flags newly added administrators.
+
+- [Documentation and daily scheduling](local_user_admin_privilege_auditor/README.md)
+- [Auditor script](local_user_admin_privilege_auditor/auditor.py)
