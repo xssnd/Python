@@ -36,7 +36,6 @@ def linux_members(groups):
 
 def windows_members(groups):
     result = {}
- {}
     for group in groups:
         ps = ("$ErrorActionPreference='Stop'; "
               f"$g=Get-LocalGroup -Name {json.dumps(group)}; "
@@ -47,6 +46,8 @@ def windows_members(groups):
             raise RuntimeError(f"PowerShell group query failed for {group}: {cp.stderr.strip()}")
         raw = cp.stdout.strip()
         members = json.loads(raw) if raw else []
+        if members is None:
+            members = []
         if isinstance(members, dict):
             members = [members]
         result[group] = sorted({str(m.get("Name", "")).strip() for m in members if m.get("Name")}, key=str.casefold)
