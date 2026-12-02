@@ -108,4 +108,5 @@ A cross-platform utility that measures clock offset against multiple NTP endpoin
 Read-only cross-platform utility that compares privileged local group membership against an approved baseline and flags newly added administrators.
 
 - [Documentation and daily scheduling](local_user_admin_privilege_auditor/README.md)
-- [Auditor script](local_user_admin_privilege_auditor/auditor.py)
+- [Linux auditor](local_user_admin_privilege_auditor/auditor_linux.py)
+- [Windows auditor](local_user_admin_privilege_auditor/auditor_windows.py)
