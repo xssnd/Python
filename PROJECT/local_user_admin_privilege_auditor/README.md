@@ -1,51 +1,45 @@
 # Local User & Admin Privilege Escalation Auditor
 
-Read-only, cross-platform utility that snapshots privileged local group memberships and compares them against an approved JSON baseline.
+OS-specific, read-only tools comparing privileged local-group membership with an approved JSON baseline.
 
-## Features
-- Linux: audits `sudo` and `wheel`, including accounts with matching primary GIDs.
-- Windows: audits local `Administrators` membership using PowerShell LocalAccounts.
-- Baseline initialization with overwrite protection (`--force` required to replace).
-- Newly added privileged accounts are **HIGH** severity; removals are **INFO**.
-- Host identity, timestamp, baseline metadata; timestamped JSON and CSV reports.
-- Automation exit codes: `0` compliant/baseline created, `2` drift detected, `1` runtime/configuration error.
-- Custom group list, output paths, JSON output, and quiet mode.
-- Read-only; no users, groups, or privileges are modified.
+## Choose your script
+- **Linux:** `auditor_linux.py` — audits `sudo` and `wheel` by default, including users with matching primary GIDs.
+- **Windows:** `auditor_windows.py` — audits local `Administrators` membership through PowerShell LocalAccounts.
 
-## Requirements
-- Python 3.9+ (standard library only).
-- Linux: `getent` (NSS).
-- Windows: PowerShell and LocalAccounts module; adequate permissions to enumerate group membership.
+Each script refuses to run on the other OS. Python 3.9+ and standard library only; Windows requires PowerShell LocalAccounts.
 
 ## Usage
-Initialize the current state as the baseline (then review/approve and secure it):
 ```bash
-python3 auditor.py --init-baseline
+# Linux
+python3 auditor_linux.py --init-baseline
+python3 auditor_linux.py
+python3 auditor_linux.py --json
+python3 auditor_linux.py --groups sudo wheel docker
+
+# Windows PowerShell
+python auditor_windows.py --init-baseline
+python auditor_windows.py
+python auditor_windows.py --json
+python auditor_windows.py --groups Administrators
 ```
-Compare against the saved baseline:
-```bash
-python3 auditor.py
-python3 auditor.py --json
-python3 auditor.py --baseline /secure/approved.json --reports /var/log/admin-audit
-```
-Custom groups (Linux example):
-```bash
-python3 auditor.py --groups sudo wheel docker
-```
-Replace the baseline only after formal approval:
-```bash
-python3 auditor.py --init-baseline --force
-```
-Reports are written to `reports/` by default. Keep baselines and reports access-controlled and preferably forward results to a central tamper-resistant system.
+Review and approve a newly captured baseline. Existing baselines are protected; use `--force` only for intentional reapproval. Options include `--baseline PATH`, `--reports DIR`, `--groups`, `--json`, and `--quiet`.
+
+New privileged members are **HIGH** severity (exit code `2`); removals are **INFO**. Exit code `0` means compliant or baseline created; `1` means execution/configuration error. Timestamped JSON and CSV reports are written to `reports/` by default.
 
 ## Daily scheduling
-Linux cron example, adjust paths and permissions:
+Linux cron example:
 ```cron
-0 2 * * * /usr/bin/python3 /opt/admin-privilege-auditor/auditor.py --baseline /etc/admin-privilege-auditor/approved_baseline.json --reports /var/log/admin-privilege-auditor >> /var/log/admin-privilege-auditor-cron.log 2>&1
+0 2 * * * /usr/bin/python3 /opt/admin-privilege-auditor/auditor_linux.py --baseline /etc/admin-privilege-auditor/approved_baseline.json --reports /var/log/admin-privilege-auditor >> /var/log/admin-privilege-auditor-cron.log 2>&1
 ```
-Windows Task Scheduler: schedule a daily task (for example 02:00), program `python.exe`, arguments `"C:\\AdminPrivilegeAuditor\\auditor.py" --baseline "C:\\AdminPrivilegeAuditor\\approved_baseline.json" --reports "C:\\AdminPrivilegeAuditor\\reports"`. Configure the task's working directory and ensure it can read groups and write reports.
+Windows Task Scheduler: run `python.exe` daily with arguments:
+```text
+"C:\\AdminPrivilegeAuditor\\auditor_windows.py" --baseline "C:\\AdminPrivilegeAuditor\\approved_baseline.json" --reports "C:\\AdminPrivilegeAuditor\\reports"
+```
+Configure the task's working directory and permissions.
 
-## Caveats
-- Windows direct group members are collected; nested domain groups are shown as group entries and are not expanded recursively.
-- Linux group resolution uses NSS/getent; validate behavior for your identity provider.
-- Host baselines should not be copied across systems without intentional review.
+## Security notes
+- Protect baselines and reports; forward findings to central tamper-resistant logging where possible.
+- Baselines are host-specific; do not copy between machines without approval.
+- Windows direct group members are listed; nested domain groups are not recursively expanded.
+- Linux uses NSS via `getent`; validate behavior with your identity provider.
+- Both scripts are read-only and do not modify accounts, groups, or privileges.
