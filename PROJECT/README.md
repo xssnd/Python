@@ -110,3 +110,12 @@ Read-only cross-platform utility that compares privileged local group membership
 - [Documentation and daily scheduling](local_user_admin_privilege_auditor/README.md)
 - [Linux auditor](local_user_admin_privilege_auditor/auditor_linux.py)
 - [Windows auditor](local_user_admin_privilege_auditor/auditor_windows.py)
+
+
+## HTTP/HTTPS Endpoint Synthetic Transaction Tester
+
+Tests a multi-step login journey (CSRF GET, login POST, dashboard GET) with per-step latency, assertions, repeated runs, and JSONL/CSV output.
+
+- [Documentation and setup](http_endpoint_synthetic_tester/README.md)
+- [Example configuration](http_endpoint_synthetic_tester/config.example.json)
+- [Tester script](http_endpoint_synthetic_tester/endpoint_tester.py)
