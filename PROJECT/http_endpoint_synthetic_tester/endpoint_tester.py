@@ -108,11 +108,11 @@ def main():
     if args.interval<0 or args.count<0: p.error("interval/count cannot be negative")
     try: cfg=load_config(args.config)
     except (OSError,ValueError,json.JSONDecodeError) as e: print(f"Config error: {e}",file=sys.stderr); return 2
-    samples=[]; iteration=0
+    samples=[]; iteration=0; all_passed=True
     try:
         while args.count==0 or iteration<args.count:
             iteration+=1; started=datetime.now(timezone.utc).isoformat()
-            steps=run_transaction(cfg); passed=bool(steps) and all(s.ok for s in steps)
+            steps=run_transaction(cfg); passed=bool(steps) and all(s.ok for s in steps); all_passed = all_passed and passed
             total=round(sum(s.elapsed_ms for s in steps),2); samples.append(total)
             record={"timestamp":started,"success":passed,"total_ms":total,"steps":[asdict(s) for s in steps]}
             print(f"{started} {'PASS' if passed else 'FAIL'} total={total:.2f}ms")
@@ -132,6 +132,6 @@ def main():
     if samples:
         ordered=sorted(samples)
         print(f"Transactions={len(samples)} min={min(samples):.2f}ms avg={statistics.mean(samples):.2f}ms max={max(samples):.2f}ms p95={ordered[min(len(ordered)-1,int(.95*len(ordered)))]:.2f}ms")
-    return 0 if samples and all(True for _ in samples) else 1
+    return 0 if samples and all_passed else 1
 
 if __name__=="__main__": raise SystemExit(main())
