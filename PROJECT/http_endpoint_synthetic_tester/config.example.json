@@ -1,0 +1,19 @@
+{
+  "base_url": "https://example.internal",
+  "login_path": "/login",
+  "dashboard_path": "/dashboard",
+  "username_env": "SYNTH_USER",
+  "password_env": "SYNTH_PASS",
+  "login_method": "POST",
+  "login_content_type": "form",
+  "login_fields": {"username": "{username}", "password": "{password}"},
+  "csrf_required": true,
+  "csrf_field": "csrf_token",
+  "csrf_cookie_names": ["csrftoken", "csrf_token", "xsrf-token"],
+  "verify_tls": true,
+  "timeout_seconds": 15,
+  "expected_status": {"csrf_get": [200], "login_post": [200, 302, 303], "dashboard_get": [200]},
+  "login_success_text": null,
+  "login_failure_text": null,
+  "dashboard_text": null
+}
