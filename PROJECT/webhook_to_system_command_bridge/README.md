@@ -9,7 +9,7 @@ A minimal Python HTTP webhook receiver for internal CI/CD automation. It authent
 - Strict JSON body limit (64 KiB); no arbitrary command, shell, or command arguments accepted from webhook payload.
 - Allowlisted action identifiers mapped to fixed argv arrays in administrator-owned config.
 - `subprocess.run(..., shell=False)` (shell is never invoked); timeout per action.
-- Concurrent-action cap, disable switch per action, audit trail in SQLite, bounded output.
+- Concurrent-action cap, disable switch per action, audit trail in SQLite, bounded output.\n- Optional client IP/CIDR allowlist, strict header/body/request-ID validation, and config-file write-permission checks.\n- Idempotency using `request_id`: identical requests are acknowledged without rerunning; reuse with a different payload is rejected.
 - Localhost default binding. For remote CI, put behind TLS reverse proxy, firewall allowlist, and preferably VPN/private network.
 - Minimal `/health` endpoint; other paths return 404.
 
@@ -81,7 +81,7 @@ print(urllib.request.urlopen(req, timeout=10).read().decode())
 
 - `keys`: key ID mapped to an environment-variable name. Multiple CI systems/keys can be configured.
 - `actions`: action IDs mapped to exact `argv` lists, optional `cwd`, `timeout` (1–3600s), `enabled`, and limited environment overrides.
-- `max_concurrent_actions`: execution concurrency limit.
+- `max_concurrent_actions`: execution concurrency limit.\n- `allowed_clients`: optional list of source IPs/CIDRs. An empty list disables IP filtering; set explicit runner addresses in production. The server checks the TCP peer address and deliberately does not trust forwarded-IP headers. If using a reverse proxy, restrict direct access to the bridge and enforce client IP filtering at the proxy too.
 - `sqlite_path`: nonce and audit database.
 - `host`/`port`: listener address. Prefer localhost behind a TLS proxy.
 
@@ -96,7 +96,7 @@ If the bridge user is `webhook-bridge`, use a sudoers entry limited to the exact
 - `403`: action not allowlisted or disabled.
 - `409`: replayed nonce.
 - `413`: body too large.
-- `429`: concurrency limit reached.
+- `429`: concurrency limit reached.\n- `200`: idempotent duplicate (`request_id` already accepted with the same payload); no second execution.\n- `409`: nonce replay or `request_id` reused with a different payload.
 
 ## Operational notes
 
@@ -104,3 +104,15 @@ If the bridge user is `webhook-bridge`, use a sudoers entry limited to the exact
 - Secrets must be rotated and protected using a secret manager or root-owned environment file.
 - Consider systemd hardening (`NoNewPrivileges`, `ProtectSystem`, `ProtectHome`, `PrivateTmp`, `RestrictAddressFamilies`) and reverse proxy request limits.
 - Validate webhook payload/signature integration in a staging environment before production use.
+
+
+## Security checks and tests
+
+The config file must not be group- or world-writable; protect it with `chmod 600 config.json`. The SQLite state file is created with restrictive permissions where supported. Run the regression tests from this directory:
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 -m py_compile webhook_bridge.py
+```
+
+The test suite covers config permission enforcement, invalid CIDRs/timeouts, nonce replay, and request-ID idempotency. Run these checks in your deployment environment before enabling privileged actions.
