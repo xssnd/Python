@@ -10,14 +10,25 @@
   "actions": {
     "restart-nginx": {
       "enabled": true,
-      "argv": ["/usr/bin/sudo", "/usr/bin/systemctl", "restart", "nginx"],
+      "argv": [
+        "/usr/bin/sudo",
+        "/usr/bin/systemctl",
+        "restart",
+        "nginx"
+      ],
       "timeout": 60
     },
     "deploy-staging": {
       "enabled": true,
-      "argv": ["/usr/local/sbin/deploy-staging"],
+      "argv": [
+        "/usr/local/sbin/deploy-staging"
+      ],
       "cwd": "/srv/app",
       "timeout": 900
     }
-  }
+  },
+  "allowed_clients": [
+    "127.0.0.1/32",
+    "::1/128"
+  ]
 }
