@@ -134,3 +134,13 @@ A cross-platform boot-time checker for mounted filesystems, critical services, a
 - [Documentation and boot-time setup](post_reboot_sanity_checker/README.md)
 - [Example configuration](post_reboot_sanity_checker/config.example.json)
 - [Checker script](post_reboot_sanity_checker/checker.py)
+
+
+## Cross-Platform Wake-on-LAN & IPMI Power Controller
+
+A unified CLI for WoL magic packets and out-of-band server power management through IPMI or Redfish, supporting Linux, Windows, and macOS.
+
+- [Documentation and installation](wake_on_lan_ipmi_power_controller/README.md)
+- [Example server inventory](wake_on_lan_ipmi_power_controller/config.example.json)
+- [CLI controller](wake_on_lan_ipmi_power_controller/power_controller.py)
+- [Unit tests](wake_on_lan_ipmi_power_controller/tests/test_power_controller.py)
