@@ -1,0 +1,25 @@
+{
+  "startup_grace_seconds": 45,
+  "retry_interval_seconds": 5,
+  "retry_attempts": 6,
+  "checks": {
+    "mounts": [
+      {
+        "name": "Application data",
+        "path": "/srv/app-data",
+        "expected_source": "/dev/mapper/vg-appdata"
+      }
+    ],
+    "services": [
+      { "name": "postgresql" },
+      { "name": "nginx" }
+    ],
+    "ports": [
+      { "name": "PostgreSQL", "host": "127.0.0.1", "port": 5432 },
+      { "name": "Application HTTPS", "host": "127.0.0.1", "port": 443 }
+    ]
+  },
+  "notifications": {
+    "webhook_url": ""
+  }
+}
