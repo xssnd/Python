@@ -119,3 +119,10 @@ Tests a multi-step login journey (CSRF GET, login POST, dashboard GET) with per-
 - [Documentation and setup](http_endpoint_synthetic_tester/README.md)
 - [Example configuration](http_endpoint_synthetic_tester/config.example.json)
 - [Tester script](http_endpoint_synthetic_tester/endpoint_tester.py)
+
+## ENV File & Hardcoded Secret Scanner
+
+A read-only cross-platform scanner for exposed .env values, hardcoded credentials, API tokens, database URLs, and private-key material. Includes redacted text/JSON/CSV reports and CI severity thresholds.
+
+- [Documentation and usage](env_file_hardcoded_secret_scanner/README.md)
+- [Scanner script](env_file_hardcoded_secret_scanner/env_secret_scanner.py)
