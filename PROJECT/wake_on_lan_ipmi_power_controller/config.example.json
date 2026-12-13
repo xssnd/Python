@@ -1,0 +1,14 @@
+{
+  "targets": {
+    "rack01": {
+      "mac": "00:11:22:33:44:55",
+      "broadcast": "192.168.10.255",
+      "wol_port": 9,
+      "ipmi_host": "192.168.10.20",
+      "ipmi_user": "bmc-operator",
+      "redfish_url": "https://192.168.10.20",
+      "redfish_user": "bmc-operator",
+      "system_id": "1"
+    }
+  }
+}
