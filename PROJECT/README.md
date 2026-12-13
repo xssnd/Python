@@ -126,3 +126,11 @@ A read-only cross-platform scanner for exposed .env values, hardcoded credential
 
 - [Documentation and usage](env_file_hardcoded_secret_scanner/README.md)
 - [Scanner script](env_file_hardcoded_secret_scanner/env_secret_scanner.py)
+
+## Automated Post-Reboot Sanity Checker
+
+A cross-platform boot-time checker for mounted filesystems, critical services, and application/database TCP ports. Includes bounded retries, JSON/CSV reports, optional webhook notifications, and systemd/Windows Task Scheduler setup.
+
+- [Documentation and boot-time setup](post_reboot_sanity_checker/README.md)
+- [Example configuration](post_reboot_sanity_checker/config.example.json)
+- [Checker script](post_reboot_sanity_checker/checker.py)
