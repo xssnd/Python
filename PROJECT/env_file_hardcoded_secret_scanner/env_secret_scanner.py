@@ -36,7 +36,7 @@ class Finding:
     snippet: str = ""
 
 def redact(line: str) -> str:
-    line = re.sub(r"(?i)(password|passwd|pwd|secret|token|api[_-]?key|access[_-]?key)(\s*[:=]\s*)(['\"]?)[^,\s;'\"]+", r"\1\2\3[REDACTED]", line)
+    line = re.sub(r"(?i)(password|passwd|pwd|secret|token|api[_-]?key|access[_-]?key|client[_-]?secret|private[_-]?key|database[_-]?url|db[_-]?url)(\s*[:=]\s*)(['\"]?)[^,\s;'\"]+", r"\1\2\3[REDACTED]", line)
     line = re.sub(r"(://[^:/\s]+:)[^@/\s]+@", r"\1[REDACTED]@", line)
     for _, pattern, _ in COMPILED:
         line = pattern.sub("[REDACTED]", line)
