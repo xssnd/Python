@@ -1,3 +1,12 @@
+## Centralized Syslog Receiver & Forwarder
+
+A lightweight cross-platform syslog collector for network devices and servers. Receives UDP/TCP messages, parses RFC 3164/RFC 5424, stores normalized JSONL events, and optionally forwards logs over TCP, UDP, or TLS.
+
+- [Documentation, configuration, and deployment](centralized_syslog_receiver_forwarder/README.md)
+- [Example configuration](centralized_syslog_receiver_forwarder/config.example.json)
+- [Receiver and forwarder](centralized_syslog_receiver_forwarder/syslog_receiver.py)
+- [Unit tests](centralized_syslog_receiver_forwarder/tests/test_syslog_receiver.py)
+
 # Python Projects
 
 ## Automated S3 / MinIO Backup Rotator & Integrity Verifier
