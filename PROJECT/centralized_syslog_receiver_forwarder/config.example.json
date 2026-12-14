@@ -1,0 +1,21 @@
+{
+  "host": "0.0.0.0",
+  "udp_port": 5514,
+  "tcp_port": 5514,
+  "enable_udp": true,
+  "enable_tcp": true,
+  "output_dir": "logs",
+  "queue_size": 10000,
+  "max_message_bytes": 65535,
+  "allowed_sources": ["127.0.0.1/32", "::1/128", "192.168.10.0/24"],
+  "retention_days": 30,
+  "max_file_mb": 100,
+  "forward": {
+    "enabled": false,
+    "host": "log-aggregator.example.internal",
+    "port": 6514,
+    "protocol": "tls",
+    "timeout": 3,
+    "tls_verify": true
+  }
+}
